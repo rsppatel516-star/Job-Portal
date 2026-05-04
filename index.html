@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Advanced Job Board</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <lkink rel="icon" href="businessman.png" type="x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <header class="glass-heavy">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <span>NexusJobs</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="jobs">Jobs</a></li>
+                        <li><a href="#" class="nav-link" data-page="companies">Companies</a></li>
+                        <li><a href="#" class="nav-link" data-page="profile">Profile</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="notification-bell">
+                        <i class="far fa-bell"></i>
+                        <span class="notification-count">5</span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="profile-img"> RP </div>
+                        <span>Rudra Patel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>Discover Your Next Career Move</h1>
+                <p>Connect with top companies and find opportunities that match your skills and ambitions. Your dream job is waiting.</p>
+                <div class="search-container glass">
+                    <input type="text" class="search-input" placeholder="Job title, keywords, or company">
+                    <input type="text" class="search-input" placeholder="City, state, or remote">
+                    <button class="search-btn"><i class="fas fa-search"></i> Find Jobs</button>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">15,342</div>
+                        <div class="stat-label">Active Jobs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2,847</div>
+                        <div class="stat-label">Companies</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">89,521</div>
+                        <div class="stat-label">Job Seekers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <section class="filters glass">
+                <h2 class="filter-title"><i class="fas fa-filter"></i> Refine Your Search</h2>
+                <div class="filter-options">
+                    <div class="filter-group">
+                        <label for="job-type">Job Type</label>
+                        <select id="job-type">
+                            <option value="all">All Types</option>
+                            <option value="full-time">Full Time</option>
+                            <option value="part-time">Part Time</option>
+                            <option value="contract">Contract</option>
+                            <option value="internship">Internship</option>
+                            <option value="remote">Remote</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="all">All Categories</option>
+                            <option value="tech">Technology</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="sales">Sales</option>
+                            <option value="design">Design</option>
+                            <option value="finance">Finance</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="experience">Experience Level</label>
+                        <select id="experience">
+                            <option value="all">All Levels</option>
+                            <option value="entry">Entry Level</option>
+                            <option value="mid">Mid Level</option>
+                            <option value="senior">Senior Level</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="salary">Salary Range</label>
+                        <select id="salary">
+                            <option value="all">Any Salary</option>
+                            <option value="0-50">$0 - $50k</option>
+                            <option value="50-100">$50k - $100k</option>
+                            <option value="100-150">$100k - $150k</option>
+                            <option value="150+">$150k+</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="job-listings" id="job-listings">
+                <!-- Job listings will be populated by JavaScript -->
+            </section>
+
+            <button class="load-more glass" id="load-more-home">
+                <i class="fas fa-plus"></i> Load More Jobs
+            </button>
+        </div>
+    </section>
+
+    <!-- Jobs Page -->
+    <section id="jobs" class="page">
+        <div class="container">
+            <h2 class="page-title">All Job Opportunities</h2>
+            <div class="tabs">
+                <button class="tab active" data-tab="all-jobs">All Jobs</button>
+                <button class="tab" data-tab="featured-jobs">Featured Jobs</button>
+                <button class="tab" data-tab="saved-jobs">Saved Jobs</button>
+                <button class="tab" data-tab="applied-jobs">Applied Jobs</button>
+            </div>
+            <div class="tab-content active" id="all-jobs">
+                <div class="job-listings" id="jobs-listings">
+                    <!-- Job listings will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="tab-content" id="featured-jobs">
+                <div class="job-listings" id="featured-jobs-listings">
+                    <!-- Featured jobs will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="tab-content" id="saved-jobs">
+                <div class="job-listings" id="saved-jobs-listings">
+                    <!-- Saved jobs will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="tab-content" id="applied-jobs">
+                <div class="job-listings" id="applied-jobs-listings">
+                    <!-- Applied jobs will be populated by JavaScript -->
+                </div>
+            </div>
+            <button class="load-more glass" id="load-more-jobs">
+                <i class="fas fa-plus"></i> Load More Jobs
+            </button>
+        </div>
+    </section>
+
+    <!-- Companies Page -->
+    <section id="companies" class="page">
+        <div class="container">
+            <h2 class="page-title">Featured Companies</h2>
+            <div class="companies-grid">
+                <div class="company-card glass">
+                    <div class="company-logo-large">T</div>
+                    <h3>TechCorp</h3>
+                    <p>Technology • 250+ Employees</p>
+                    <p>San Francisco, CA</p>
+                    <button class="apply-btn view-company-jobs" data-company="TechCorp" style="margin-top: 1.5rem;">View Jobs</button>
+                </div>
+                <div class="company-card glass">
+                    <div class="company-logo-large">G</div>
+                    <h3>Growth Inc</h3>
+                    <p>Marketing • 120+ Employees</p>
+                    <p>New York, NY</p>
+                    <button class="apply-btn view-company-jobs" data-company="Growth Inc" style="margin-top: 1.5rem;">View Jobs</button>
+                </div>
+                <div class="company-card glass">
+                    <div class="company-logo-large">C</div>
+                    <h3>Creative Studio</h3>
+                    <p>Design • 80+ Employees</p>
+                    <p>Remote</p>
+                    <button class="apply-btn view-company-jobs" data-company="Creative Studio" style="margin-top: 1.5rem;">View Jobs</button>
+                </div>
+                <div class="company-card glass">
+                    <div class="company-logo-large">D</div>
+                    <h3>Data Insights</h3>
+                    <p>Analytics • 150+ Employees</p>
+                    <p>Chicago, IL</p>
+                    <button class="apply-btn view-company-jobs" data-company="Data Insights" style="margin-top: 1.5rem;">View Jobs</button>
+                </div>
+                <div class="company-card glass">
+                    <div class="company-logo-large">S</div>
+                    <h3>Sales Pro</h3>
+                    <p>Sales • 200+ Employees</p>
+                    <p>Austin, TX</p>
+                    <button class="apply-btn view-company-jobs" data-company="Sales Pro" style="margin-top: 1.5rem;">View Jobs</button>
+                </div>
+                <div class="company-card glass">
+                    <div class="company-logo-large">F</div>
+                    <h3>Finance Experts</h3>
+                    <p>Finance • 100+ Employees</p>
+                    <p>Boston, MA</p>
+                    <button class="apply-btn view-company-jobs" data-company="Finance Experts" style="margin-top: 1.5rem;">View Jobs</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="page">
+        <div class="container">
+            <h2 class="page-title">Your Dashboard</h2>
+            <div class="dashboard">
+                <div class="sidebar glass">
+                    <ul class="sidebar-menu">
+                        <li><a href="#" class="active"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+                        <li><a href="#" class="nav-link" data-page="profile"><i class="fas fa-user"></i> Profile</a></li>
+                        <li><a href="#" class="nav-link" data-page="jobs" data-tab="saved-jobs"><i class="fas fa-heart"></i> Saved Jobs</a></li>
+                        <li><a href="#" class="nav-link" data-page="jobs" data-tab="applied-jobs"><i class="fas fa-paper-plane"></i> Applications</a></li>
+                        <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    </ul>
+                </div>
+                <div class="dashboard-main">
+                    <div class="dashboard-content">
+                        <div class="dashboard-card glass stat-card">
+                            <div class="number" id="applied-count">12</div>
+                            <div class="label">Jobs Applied</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                            <div class="label">60% response rate</div>
+                        </div>
+                        <div class="dashboard-card glass stat-card">
+                            <div class="number" id="interview-count">7</div>
+                            <div class="label">Interviews</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%"></div>
+                            </div>
+                            <div class="label">35% success rate</div>
+                        </div>
+                        <div class="dashboard-card glass stat-card">
+                            <div class="number" id="saved-count">24</div>
+                            <div class="label">Saved Jobs</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%"></div>
+                            </div>
+                            <div class="label">80% match rate</div>
+                        </div>
+                        <div class="dashboard-card glass stat-card">
+                            <div class="number" id="offers-count">3</div>
+                            <div class="label">Offers</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 25%"></div>
+                            </div>
+                            <div class="label">25% conversion rate</div>
+                        </div>
+                    </div>
+                    <div class="page-content glass" style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem;">Recent Applications</h3>
+                        <div class="job-listings" id="dashboard-job-listings">
+                            <!-- Recent applications will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Page -->
+    <section id="profile" class="page">
+        <div class="container">
+            <h2 class="page-title">Your Profile</h2>
+            <div class="profile-container">
+                <div class="profile-sidebar glass">
+                    <div class="profile-picture">JS</div>
+                    <h2 class="profile-name">John Smith</h2>
+                    <p class="profile-title">Senior Frontend Developer</p>
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="number">12</div>
+                            <div class="label">Applied</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="number">7</div>
+                            <div class="label">Interviews</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="number">3</div>
+                            <div class="label">Offers</div>
+                        </div>
+                    </div>
+                    <button class="submit-btn" style="width: 100%; margin-top: 1.5rem;">
+                        <i class="fas fa-download"></i> Download Resume
+                    </button>
+                </div>
+                <div class="profile-main">
+                    <div class="profile-section glass">
+                        <h3><i class="fas fa-user"></i> Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name">First Name</label>
+                                <input type="text" id="first-name" value="John">
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">Last Name</label>
+                                <input type="text" id="last-name" value="Smith">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" value="john.smith@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" value="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" value="San Francisco, CA">
+                        </div>
+                        <div class="form-group">
+                            <label for="bio">Professional Bio</label>
+                            <textarea id="bio">Senior Frontend Developer with 5+ years of experience building responsive web applications. Specialized in React, Vue.js, and modern JavaScript frameworks.</textarea>
+                        </div>
+                        <button class="submit-btn">Save Changes</button>
+                    </div>
+                    <div class="profile-section glass">
+                        <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                        <div class="notification-setting">
+                            <div class="notification-info">
+                                <h4>Job Alerts</h4>
+                                <p>Get notified when new jobs match your criteria</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="notification-setting">
+                            <div class="notification-info">
+                                <h4>Application Updates</h4>
+                                <p>Receive updates on your job applications</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="notification-setting">
+                            <div class="notification-info">
+                                <h4>Company News</h4>
+                                <p>Get updates from companies you follow</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="notification-setting">
+                            <div class="notification-info">
+                                <h4>Weekly Digest</h4>
+                                <p>Receive a weekly summary of new opportunities</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Modal -->
+    <div class="modal" id="application-modal">
+        <div class="modal-content glass-heavy">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <h2 class="modal-title" id="modal-job-title">Apply for Job</h2>
+            <form id="application-form">
+                <div class="form-group">
+                    <label for="applicant-name">Full Name</label>
+                    <input type="text" id="applicant-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-email">Email Address</label>
+                    <input type="email" id="applicant-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-phone">Phone Number</label>
+                    <input type="tel" id="applicant-phone">
+                </div>
+                <div class="form-group">
+                    <label for="applicant-resume">Upload Resume</label>
+                    <input type="file" id="applicant-resume" accept=".pdf,.doc,.docx">
+                </div>
+                <div class="form-group">
+                    <label for="applicant-cover">Cover Letter</label>
+                    <textarea id="applicant-cover" placeholder="Why are you interested in this position?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Job saved successfully!</span>
+    </div>
+
+    <footer class="glass-heavy">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NexusJobs</h3>
+                    <p>Connecting talent with opportunity through innovative technology and personalized experiences.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="jobs">Jobs</a></li>
+                        <li><a href="#" class="nav-link" data-page="companies">Companies</a></li>
+                        <li><a href="#" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="profile">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Career Advice</a></li>
+                        <li><a href="#">Resume Builder</a></li>
+                        <li><a href="#">Interview Tips</a></li>
+                        <li><a href="#">Salary Calculator</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Innovation Drive, Tech City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@nexusjobs.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 NexusJobs. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+</body>
+</html>
